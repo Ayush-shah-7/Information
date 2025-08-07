@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background-color: #3a5a8f;
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding: 100px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4a6fa5;
+            padding-top: 10px;
+        }
+
+        .profile-details {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .profile-details h1 {
+            color: #4a6fa5;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+
+        .profile-details p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-section, .about-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-section h2, .about-section h2 {
+            color: #4a6fa5;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .info-section p, .about-section p {
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 30px 20px;
+            }
+            
+            .nav-buttons {
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" onclick="showSection('info')">My Information</button>
+            <button class="nav-btn" onclick="showSection('about')">About Me</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="profile-container">
+                 
+            <img src="Ayush.jpg" alt="" class="profile-photo">
+                <div class="profile-details">
+                    <h1>Ayush Kumar Shah</h1>
+                    <p>Web Developer & Designer</p>
+                    <p>Specializing in creating beautiful, functional websites & also learning for Apps.</p>
+                    <p>Based in Bhubaneswar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Section -->
+        <section id="info" class="section">
+            <div class="info-section">
+                <h2>My Information</h2>
+                <p><strong>Email:</strong> ayush5211shah@gmail.com</p>
+                <p><strong>Phone:</strong> +91 8235388023</p>
+                <p><strong>Education:</strong> KIIT University, B.Tech, 2023</p>
+                <p><strong>Skills:</strong> HTML, CSS, JavaScript, React, Node.js, Kotlin etc.</p>
+                <p><strong>Experience:</strong> Beginner wanting to gain experience in the real-world IT.</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-section">
+                <h2>About Me</h2>
+                <p>Hi, I am Ayush Kumar Shah. I have loved coding since my childhood and am comfortable working in any environment. I am a great team player with strong leadership abilities.</p>
+                 <p>I enjoy being friendly and approachable to everyone. My hobbies include exploring new places and learning continuously.</p> 
+                 <p>I aim to help the place where I work grow alongside me by completing tasks within deadlines. I love working with a focused and distraction-free mind.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the selected section
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Highlight active nav button
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(b => {
+                    b.style.backgroundColor = '#4a6fa5'; // Reset all buttons
+                });
+                this.style.backgroundColor = '#2c3e50'; // Darken active button
+            });
+        });
+    </script>
+</body>
+</html>
